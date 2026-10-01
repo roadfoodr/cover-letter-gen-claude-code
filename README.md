@@ -6,7 +6,7 @@ Automatically generate tailored job application cover letters by analyzing job d
 
 This tool generates personalized cover letters that match your authentic writing voice. It analyzes job postings to extract requirements and themes, matches them against your resume and GitHub projects, and composes a cover letter that mirrors the tone, length, and style patterns from your sample letters.
 
-The entire application runs within Claude Code using custom slash commands—no external dependencies or installation required. All intermediate analysis is saved for transparency, so you can review exactly how your qualifications were matched and how the letter was composed.
+The entire application runs within Claude Code using custom slash commands—the only external tool is the GitHub CLI (`gh`), used for the optional GitHub project matching. All intermediate analysis is saved for transparency, so you can review exactly how your qualifications were matched and how the letter was composed.
 
 ## How It Works
 
@@ -33,14 +33,16 @@ flowchart LR
 
 1. **job-analyzer**: Extracts requirements, culture signals, and key themes from the job posting
 2. **resume-matcher**: Finds relevant experience and skills from your resume that match the job requirements
-3. **github-scout**: Identifies GitHub projects that reinforce your qualifications (optional, requires GitHub username)
+3. **github-scout**: Identifies GitHub projects that reinforce your qualifications (optional, requires GitHub username and the `gh` CLI)
 4. **letter-composer**: Synthesizes everything into a final cover letter, matching the tone, length, and writing style from your sample letters
 
 All intermediate analysis artifacts (JSON files) are saved to the output directory, giving you full visibility into how the letter was constructed.
 
 ## Setup Instructions
 
-**Prerequisites:** Claude Code only—no additional software or dependencies needed.
+**Prerequisites:**
+- Claude Code
+- [GitHub CLI (`gh`)](https://cli.github.com/), installed and authenticated (`gh auth login`) — only needed for GitHub project matching. If `gh` is missing or unauthenticated, the pipeline warns you and falls back to cached data in `cache/github/repos.json`, or skips the GitHub step if there is no cache.
 
 1. **Configure the tool:**
    - Copy `config.yaml.example` to `config.yaml`

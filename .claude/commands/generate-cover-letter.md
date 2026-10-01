@@ -30,6 +30,7 @@
 2. Find and read a job description file from `inputs/jobs/{company}/` directory:
    - Prefer `job_description.md` if present
    - Otherwise, use any other `.md` file found (excluding `.example` files)
+   - Preferred naming convention: `job_description_{company}_{MMYY}.md` (e.g., `job_description_dpr_0326.md`)
 3. Perform the analysis according to the skill instructions
 4. Write the output to `outputs/{company}_{date}/analysis/job_analysis.json`
 5. Validate the output JSON against `schemas/job-analysis.json` (Draft 7 JSON Schema)

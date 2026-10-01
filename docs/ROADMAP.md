@@ -1,6 +1,6 @@
 # Cover Letter Generator - Implementation Roadmap
 
-## Status: Phase 1 Complete ✅ | Phase 2 Complete ✅ | Phase 3 Complete ✅ | Phase 4 Complete ✅ | Phase 5 Not Started
+## Status: Phase 1 Complete ✅ | Phase 2 Complete ✅ | Phase 3 Complete ✅ | Phase 4 Complete ✅ | Phase 5 Mostly Complete 🟡
 
 ### Completed: Phase 1 - Project Setup
 
@@ -158,11 +158,21 @@ All four skill files have been created with comprehensive instructions. Each ski
   - Provides summary with word count comparison
   - Enables quick iteration without re-analyzing inputs
 
-### Phase 5: Testing & Documentation (Not Started)
-- Test with real job description
-- Write `README.md` with usage instructions
-- Document how to add new sample letters
-- Create example successful run in `outputs/`
+---
+
+### Phase 5: Testing & Documentation (Mostly Complete)
+
+- ✅ Test with real job descriptions — used for real applications from January to March 2026 (3E, AvePoint, Crutchfield, OpenSearch, CFA Institute, DPR Construction), including refinement iterations. These inputs and outputs are gitignored because they contain personal data.
+- ✅ Write `README.md` with usage instructions (2026-01-11)
+- ✅ Document how to add new sample letters (README setup step 2)
+- ⬜ Create example successful run in `outputs/` — only `outputs/example/feedback.md.example` is committed; a full example run would need anonymized inputs
+
+#### Changes After Phase 4
+- Multiple resume versions in `inputs/resumes/` are consolidated automatically (2026-01-11)
+- Job description filename is flexible: `job_description.md` is preferred, otherwise any `.md` file in the company folder; recommended naming is `job_description_{company}_{MMYY}.md` (2026-01-11, naming convention added later)
+- GitHub analysis is optional when no username is configured, and uses cached data if present (2026-01-11)
+- Output files are timestamped (`cover_letter_{HH-MM}.md`, `reasoning_{HH-MM}.md`) so each run or refinement keeps earlier versions (2026-01-11)
+- GitHub Scout fetches repos with the `gh` CLI and warns instead of silently using stale cache when `gh` is unavailable (2026-02-14)
 
 ---
 
@@ -189,7 +199,7 @@ All Analysis + Sample Letters → letter-composer → Cover Letter + Reasoning
 
 ---
 
-## Usage (Once Complete)
+## Usage
 
 ```bash
 # Generate a new cover letter
