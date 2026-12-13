@@ -10,6 +10,7 @@ cache/github/*.json
 # Sensitive input files - user's actual resume and job applications
 # Keep the template/example files, but ignore actual user data
 inputs/resumes/*.md
+inputs/resumes/*.txt
 !inputs/resumes/resume.md.example
 inputs/jobs/**/*.md
 !inputs/jobs/**/*.example
@@ -46,3 +47,7 @@ desktop.ini
 .claude/.cache/
 .claude/settings.local.json
 
+
+# Per-job dossiers (project index sites, interview materials)
+dossiers/
+.claude/launch.json
