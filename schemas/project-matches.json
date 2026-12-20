@@ -1,0 +1,150 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Project Matches",
+  "description": "Projects from the configured sources (GitHub repositories, portfolio pages, local project files) that demonstrate skills relevant to the job",
+  "type": "object",
+  "required": ["matches"],
+  "properties": {
+    "matches": {
+      "type": "array",
+      "description": "Projects that match job requirements, one entry per project after duplicates across sources are merged",
+      "items": {
+        "type": "object",
+        "required": ["project", "relevance"],
+        "properties": {
+          "project": {
+            "type": "object",
+            "required": ["name", "description", "sources"],
+            "properties": {
+              "name": {
+                "type": "string",
+                "description": "Project name"
+              },
+              "url": {
+                "type": "string",
+                "format": "uri",
+                "description": "The one URL a letter should cite: the portfolio entry (with #anchor when the page provides one) when the project is on a portfolio page, otherwise the repository URL. Omitted only when the project has no link at all (possible for file sources)"
+              },
+              "description": {
+                "type": "string",
+                "description": "Project description, drawn from the source's own wording"
+              },
+              "sources": {
+                "type": "array",
+                "description": "Source types this project was found in (more than one when entries were merged)",
+                "minItems": 1,
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "enum": ["github", "url", "file"]
+                }
+              },
+              "links": {
+                "type": "array",
+                "description": "Other places the project lives (repository, demo, write-up), besides the primary url",
+                "items": {
+                  "type": "object",
+                  "required": ["url"],
+                  "properties": {
+                    "label": {
+                      "type": "string",
+                      "description": "Short label, e.g. 'GitHub repository' or 'Live demo'"
+                    },
+                    "url": {
+                      "type": "string",
+                      "format": "uri"
+                    }
+                  }
+                }
+              },
+              "language": {
+                "type": "string",
+                "description": "Primary programming language (GitHub sources)"
+              },
+              "stars": {
+                "type": "integer",
+                "description": "Number of stars (GitHub sources)"
+              },
+              "updated_at": {
+                "type": "string",
+                "format": "date-time",
+                "description": "Last update timestamp (GitHub sources)"
+              }
+            }
+          },
+          "relevance": {
+            "type": "object",
+            "required": ["score", "explanation"],
+            "properties": {
+              "score": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 10,
+                "description": "Relevance score from 0-10 indicating how well this project demonstrates job requirements"
+              },
+              "explanation": {
+                "type": "string",
+                "description": "Explanation of why this project is relevant to the job"
+              }
+            }
+          },
+          "skill_mappings": {
+            "type": "array",
+            "description": "Which specific job skills this project demonstrates",
+            "items": {
+              "type": "object",
+              "required": ["skill", "how_it_demonstrates"],
+              "properties": {
+                "skill": {
+                  "type": "string",
+                  "description": "The job skill being demonstrated"
+                },
+                "how_it_demonstrates": {
+                  "type": "string",
+                  "description": "How this project demonstrates the skill"
+                }
+              }
+            }
+          },
+          "key_features": {
+            "type": "array",
+            "description": "Key features or aspects of the project that are relevant",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "source_status": {
+      "type": "array",
+      "description": "What happened with each configured source on this run (fresh fetch, cache, skipped, failed)",
+      "items": {
+        "type": "object",
+        "required": ["type", "status"],
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": ["github", "url", "file"]
+          },
+          "location": {
+            "type": "string",
+            "description": "Username, URL or file path the source points at"
+          },
+          "status": {
+            "type": "string",
+            "enum": ["fetched", "cached", "stale_cache", "read", "failed", "skipped"]
+          },
+          "note": {
+            "type": "string",
+            "description": "Details, e.g. cache age or the failure reason"
+          }
+        }
+      }
+    },
+    "summary": {
+      "type": "string",
+      "description": "Overall assessment of how the projects reinforce qualifications"
+    }
+  }
+}

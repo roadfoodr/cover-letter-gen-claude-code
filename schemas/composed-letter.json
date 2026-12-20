@@ -23,7 +23,7 @@
             "description": "Which analysis artifacts informed this paragraph",
             "items": {
               "type": "string",
-              "enum": ["job_analysis", "resume_matches", "github_matches", "sample_letters"]
+              "enum": ["job_analysis", "resume_matches", "project_matches", "github_matches", "sample_letters"]
             }
           }
         }

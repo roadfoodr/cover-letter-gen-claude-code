@@ -1,12 +1,12 @@
 # Cover Letter Generator
 
-Automatically generate tailored job application cover letters by analyzing job descriptions, matching against your resume and GitHub projects, and emulating the style of your previous cover letters.
+Automatically generate tailored job application cover letters by analyzing job descriptions, matching against your resume and projects (GitHub repositories, a portfolio page, or a projects file), and emulating the style of your previous cover letters.
 
 ## Project Overview
 
-This tool generates personalized cover letters that match your authentic writing voice. It analyzes job postings to extract requirements and themes, matches them against your resume and GitHub projects, and composes a cover letter that mirrors the tone, length, and style patterns from your sample letters.
+This tool generates personalized cover letters that match your authentic writing voice. It analyzes job postings to extract requirements and themes, matches them against your resume and projects, and composes a cover letter that mirrors the tone, length, and style patterns from your sample letters.
 
-The entire application runs within Claude Code using custom slash commands—the only external tool is the GitHub CLI (`gh`), used for the optional GitHub project matching. All intermediate analysis is saved for transparency, so you can review exactly how your qualifications were matched and how the letter was composed.
+The entire application runs within Claude Code using custom slash commands. The only external tools are the GitHub CLI (`gh`), used if you list GitHub as a project source, and `curl`, used to fetch a portfolio page. All intermediate analysis is saved for transparency, so you can review exactly how your qualifications were matched and how the letter was composed.
 
 ## How It Works
 
@@ -17,9 +17,10 @@ flowchart LR
     A[Job Description] --> B[job-analyzer]
     B --> C[Job Analysis JSON]
     C --> D[resume-matcher]
-    C --> E[github-scout]
+    C --> E[project-scout]
+    P[GitHub / Portfolio / Projects File] --> E
     D --> F[Resume Matches JSON]
-    E --> G[GitHub Matches JSON]
+    E --> G[Project Matches JSON]
     F --> H[letter-composer]
     G --> H
     I[Sample Letters] --> H
@@ -33,7 +34,7 @@ flowchart LR
 
 1. **job-analyzer**: Extracts requirements, culture signals, and key themes from the job posting
 2. **resume-matcher**: Finds relevant experience and skills from your resume that match the job requirements
-3. **github-scout**: Identifies GitHub projects that reinforce your qualifications (optional, requires GitHub username and the `gh` CLI)
+3. **project-scout**: Identifies projects that reinforce your qualifications, from the sources you list in `config.yaml`: GitHub repositories, a portfolio page, and/or a local projects file. A project found in more than one source becomes one entry (optional; skipped if no sources are configured)
 4. **letter-composer**: Synthesizes everything into a final cover letter, matching the tone, length, and writing style from your sample letters
 
 All intermediate analysis artifacts (JSON files) are saved to the output directory, giving you full visibility into how the letter was constructed.
@@ -42,11 +43,16 @@ All intermediate analysis artifacts (JSON files) are saved to the output directo
 
 **Prerequisites:**
 - Claude Code
-- [GitHub CLI (`gh`)](https://cli.github.com/), installed and authenticated (`gh auth login`) — only needed for GitHub project matching. If `gh` is missing or unauthenticated, the pipeline warns you and falls back to cached data in `cache/github/repos.json`, or skips the GitHub step if there is no cache.
+- [GitHub CLI (`gh`)](https://cli.github.com/), installed and authenticated (`gh auth login`) — only needed if you list GitHub as a project source. If `gh` is missing or unauthenticated, the pipeline warns you and falls back to cached data in `cache/github/repos.json`, or skips that source if there is no cache.
+- `curl` — only needed if you list a portfolio page as a project source (included with Git Bash, macOS and most Linux distributions).
 
 1. **Configure the tool:**
-   - Copy `config.yaml.example` to `config.yaml`
-   - Add your GitHub username (optional, but recommended for project matching)
+   - Copy `config.yaml.example` to `config.yaml` (it is gitignored, so your details stay local)
+   - Under `project_sources`, list where your projects live (optional, but recommended):
+     - `github` with your username
+     - `url` for a portfolio page you publish
+     - `file` for a local file describing your projects, with `notes` saying which parts are fair to quote
+   - The example file explains each option. An older config with only `github_username` still works.
 
 2. **Prepare your inputs:**
    - Add your resume(s) to `inputs/resumes/` folder (you can add multiple versions - the system will consolidate them automatically).
@@ -72,14 +78,14 @@ For example:
 
 The tool will:
 - Analyze the job posting
-- Match your resume and GitHub projects to the requirements
+- Match your resume and projects to the requirements
 - Generate a cover letter matching your sample letter style
 - Save everything to `outputs/{company}_{YYYY-MM-DD}/`
 
 **Outputs include:**
 - `cover_letter_{HH-MM}.md` - Your generated cover letter 
 - `reasoning_{HH-MM}.md` - Explanation of content choices and style matching 
-- `analysis/` - JSON files with all intermediate analysis (job requirements, resume matches, GitHub matches)
+- `analysis/` - JSON files with all intermediate analysis (job requirements, resume matches, project matches)
 
 ### Refine a Cover Letter
 

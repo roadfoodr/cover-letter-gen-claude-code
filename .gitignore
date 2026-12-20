@@ -3,9 +3,11 @@ outputs/*
 !outputs/example/
 !outputs/example/feedback.md.example
 
-# Cache files - GitHub API responses and other cached data
+# Cache files - GitHub API responses, fetched portfolio pages and other cached data
 cache/github/*.json
 !cache/github/.gitkeep
+cache/projects/*
+!cache/projects/.gitkeep
 
 # Sensitive input files - user's actual resume and job applications
 # Keep the template/example files, but ignore actual user data

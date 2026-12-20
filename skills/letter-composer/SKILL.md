@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This skill synthesizes all analysis artifacts (job analysis, resume matches, GitHub matches) along with sample cover letters to generate a tailored cover letter and reasoning document. 
+This skill synthesizes all analysis artifacts (job analysis, resume matches, project matches) along with sample cover letters to generate a tailored cover letter and reasoning document. 
 
 **PRIMARY GOAL: Emulates style from sample letters** - The cover letter must match the tone, length, and writing style observed in the sample letters. This is not optional - it is the core requirement for generating an authentic cover letter that sounds like it was written by the same person who wrote the sample letters.
 
@@ -13,7 +13,7 @@ The skill generates both a cover letter (markdown format) and a reasoning docume
 **Primary Input Files:**
 - `outputs/{company}_{date}/analysis/job_analysis.json` - Structured job requirements, culture signals, and key themes
 - `outputs/{company}_{date}/analysis/resume_matches.json` - Resume sections matched to job requirements with relevance scores
-- `outputs/{company}_{date}/analysis/github_matches.json` - GitHub repositories matched to job skills with relevance scores
+- `outputs/{company}_{date}/analysis/project_matches.json` (optional) - Projects from the user's configured sources (GitHub, portfolio pages, project files) matched to job skills with relevance scores. Runs made before Project Scout existed have `github_matches.json` instead, with the same structure except that each project is under `repository` rather than `project`; read whichever exists.
 
 **Style Reference (CRITICAL):**
 - All files in `inputs/sample_letters/` directory - These are the primary reference for tone, length, and writing style. You MUST analyze these thoroughly before composing the cover letter.
@@ -31,7 +31,7 @@ The company name, date, and timestamp (in `HH-MM` format) will be provided in th
 
 - `outputs/{company}_{date}/reasoning_{time}.md` - Explanation of content choices for each paragraph, including:
   - Purpose of each paragraph
-  - Source materials that informed the content (job_analysis, resume_matches, github_matches, sample_letters)
+  - Source materials that informed the content (job_analysis, resume_matches, project_matches, sample_letters)
   - How each paragraph matches the style from sample letters
   - Specific style elements applied (tone, length, structure)
 
@@ -92,12 +92,23 @@ After completing the style analysis, compose the cover letter following these co
 #### 1. Identify Strongest Content to Highlight
 
 - **Resume matches**: Identify the highest relevance scores (7-10) from resume_matches.json. These are the strongest qualifications to emphasize.
-- **GitHub projects**: If github_matches.json contains matches with relevance scores of 5 or higher, identify the most relevant projects to reference.
+- **Projects**: If the project matches file contains matches with relevance scores of 5 or higher, identify the most relevant projects to reference.
 - **Job requirements**: Prioritize addressing required items from job_analysis.json, especially those with high emphasis themes.
+
+#### 1a. Treat Each Project as One Project
+
+The same project often appears in both the resume (in a Projects or Experience section of resume_matches.json) and the project matches (from a portfolio page or repository). Before composing, match them up by name and description:
+
+- **One project, one mention**: never describe the same project twice in the letter, once from the resume and again from the portfolio.
+- **Combine the evidence**: draw facts from both sources; the resume usually gives role and dates, the portfolio gives outcomes and detail.
+- **Link the portfolio entry**: when the letter links a project (and the sample letters' style allows links), use the project's `url` from project matches, which points at the portfolio entry when there is one, rather than a repository link.
+- **State only what the sources say**: don't add figures or claims that appear in neither source.
+
+Note in the reasoning document which resume entries and project matches were treated as the same project.
 
 #### 2. Map Job Requirements to Evidence
 
-- **Create connections**: Link specific job requirements to resume experience and GitHub projects
+- **Create connections**: Link specific job requirements to resume experience and projects
 - **Prioritize required items**: Focus on required job requirements over preferred or nice-to-have items
 - **Address key themes**: Incorporate the key themes from job_analysis.json, especially those with "high" emphasis
 - **Show culture alignment**: Reference culture signals (values, work style, team dynamics) from job_analysis.json where relevant
@@ -109,7 +120,7 @@ Structure the cover letter following the paragraph patterns observed in sample l
 - **Opening paragraph**: Express interest and connection to the role (matching sample letter opening style exactly - same tone, structure, and approach)
 - **Body paragraphs (typically 2-3)**: 
   - Highlight relevant experience from resume matches (using sample letter's approach to presenting qualifications - same style of describing experience)
-  - Demonstrate skills through GitHub projects if applicable (matching how samples reference projects, if they do)
+  - Demonstrate skills through projects if applicable (matching how samples reference projects, if they do)
   - Show understanding of company culture/themes (matching sample letter's approach to demonstrating company knowledge)
 - **Closing paragraph**: Reiterate interest and call to action (matching sample letter closing patterns exactly - same tone and structure)
 
@@ -126,7 +137,7 @@ Create a comprehensive reasoning document that explains:
 
 - **For each paragraph**:
   - Paragraph number and purpose (introduction, experience highlight, skills demonstration, closing, etc.)
-  - Source materials that informed the content (job_analysis, resume_matches, github_matches, sample_letters)
+  - Source materials that informed the content (job_analysis, resume_matches, project_matches, sample_letters)
   - Specific content choices and why they were made
   - How the paragraph matches the style from sample letters (tone, structure, voice, length)
   - Specific style elements applied (e.g., "Used direct statement style matching Sample A", "Matched paragraph length of 85 words from samples")
@@ -145,7 +156,7 @@ If generating the optional metadata file, the output must validate against `sche
 - `paragraphs`: Array of paragraph metadata objects, each with:
   - `paragraph_number` (required): Integer, 1-based paragraph index
   - `purpose` (required): String describing the paragraph's purpose
-  - `source_materials` (optional): Array of strings from enum ["job_analysis", "resume_matches", "github_matches", "sample_letters"]
+  - `source_materials` (optional): Array of strings from enum ["job_analysis", "resume_matches", "project_matches", "github_matches", "sample_letters"] (`github_matches` only for runs that predate Project Scout)
 - `style_notes`: Object with:
   - `tone` (optional): String describing overall tone
   - `length` (optional): String describing target length category
@@ -232,7 +243,8 @@ Sincerely,
 
 3. Analyze content from analysis files:
    - Identify strongest resume matches (highest relevance scores)
-   - Identify most relevant GitHub projects (if available)
+   - Identify most relevant projects (if available)
+   - Match resume projects to project matches so each project is treated once (see 1a)
    - Map job requirements to available evidence
    - Identify key themes and culture signals to address
 
@@ -273,7 +285,7 @@ Sincerely,
 
 - **Sample letters with very different lengths**: Calculate the average length, or use the length of the most recent/relevant sample. Document the choice in reasoning. Aim for consistency with the most common length pattern.
 
-- **No GitHub matches**: Focus on resume only, but maintain style matching from samples. The absence of GitHub content should not affect the style.
+- **No project matches**: Focus on resume only, but maintain style matching from samples. The absence of project content should not affect the style.
 
 - **Weak resume matches**: Emphasize transferable skills while maintaining sample letter style. Use the same tone and approach even when content is more general.
 

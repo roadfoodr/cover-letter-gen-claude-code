@@ -173,6 +173,7 @@ All four skill files have been created with comprehensive instructions. Each ski
 - GitHub analysis is optional when no username is configured, and uses cached data if present (2026-01-11)
 - Output files are timestamped (`cover_letter_{HH-MM}.md`, `reasoning_{HH-MM}.md`) so each run or refinement keeps earlier versions (2026-01-11)
 - GitHub Scout fetches repos with the `gh` CLI and warns instead of silently using stale cache when `gh` is unavailable (2026-02-14)
+- GitHub Scout replaced by **Project Scout** (`skills/project-scout/`), which reads the sources listed under `project_sources` in `config.yaml`: GitHub repositories, a portfolio page (fetched with `curl`, cached in `cache/projects/`), or a local projects file. A project found in several sources becomes one entry, citing the portfolio page when there is one. Output is `analysis/project_matches.json` (`schemas/project-matches.json`). A config with only `github_username` behaves as before. `/refine-cover-letter` no longer requires a project matches file and still reads `github_matches.json` from older runs. letter-composer treats a project that appears in both the resume and the project matches as one project (2026-12-19)
 
 ---
 
@@ -192,7 +193,7 @@ Job Description → job-analyzer → Job Analysis JSON
                                       ↓
 Resume + Job Analysis → resume-matcher → Resume Matches JSON
                                       ↓
-GitHub Data + Job Analysis → github-scout → GitHub Matches JSON
+Project Sources + Job Analysis → project-scout → Project Matches JSON
                                       ↓
 All Analysis + Sample Letters → letter-composer → Cover Letter + Reasoning
 ```

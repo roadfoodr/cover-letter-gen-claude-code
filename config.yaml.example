@@ -1,23 +1,47 @@
 # Cover Letter Generator Configuration
+# Copy this file to config.yaml (which is gitignored) and fill in your own values.
 
-# GitHub username (optional, but recommended)
-# Used to fetch public repositories for project matching
-# If not configured, the pipeline will check for cached GitHub data and use it if available
-github_username: ""
+# Project sources (optional, but recommended)
+# Where the Project Scout step looks for projects that show your skills. List any
+# combination of the three source types below; delete the ones you don't use.
+# If a source can't be reached, the pipeline warns you, uses that source's cache
+# if there is one, and carries on with the other sources.
+project_sources:
+  # Your public GitHub repositories. Needs the GitHub CLI (`gh`), authenticated
+  # with `gh auth login`. Cached in cache/github/repos.json for 24 hours.
+  - type: github
+    username: "your-github-username"
+
+  # A portfolio or projects page you publish. Fetched with curl and cached in
+  # cache/projects/ for 24 hours. Projects that also appear on GitHub are merged
+  # into one entry, and the letter links to the portfolio page.
+  # - type: url
+  #   url: "https://example.com/portfolio/"
+  #   notes: "Each project is one card; the Details section has the longer write-up."
+
+  # A local file describing your projects (YAML, JSON or Markdown, any layout).
+  # Use `notes` to say which parts are fair to quote in a letter, e.g. when the
+  # file also holds private notes.
+  # - type: file
+  #   path: "path/to/projects.yaml"
+  #   notes: "Only the title, summary and links fields are public."
+
+# Older setting, still supported: if project_sources is absent, a username here
+# is used as a single GitHub source. Ignored when project_sources is set.
+# github_username: ""
 
 # Optional preferences
 preferences:
   # Tone preferences for cover letters
   # Options: "professional", "enthusiastic", "conversational", "formal"
   tone: "professional"
-  
+
   # Target length for cover letters
   # Options: "concise" (200-300 words), "moderate" (300-500 words), "detailed" (500+ words)
   length: "moderate"
-  
+
   # Whether to emphasize specific aspects
   emphasize:
     - "technical_skills"
     - "relevant_experience"
     # Options: "technical_skills", "relevant_experience", "projects", "education", "culture_fit"
-

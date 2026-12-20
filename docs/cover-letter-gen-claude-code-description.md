@@ -2,7 +2,7 @@
 
 ## Project Goal
 
-Automatically generate tailored job application cover letters by analyzing job descriptions, matching against the applicant's resume and GitHub projects, and emulating the style of their previous cover letters.
+Automatically generate tailored job application cover letters by analyzing job descriptions, matching against the applicant's resume and projects, and emulating the style of their previous cover letters.
 
 ## Inputs
 
@@ -11,7 +11,7 @@ Automatically generate tailored job application cover letters by analyzing job d
 | Job description | Markdown file | The job posting to apply for |
 | Resume | Markdown file | The applicant's resume |
 | Sample cover letters | 2-10 Markdown files | Previous cover letters to match for style, tone, and length |
-| GitHub username | Config file | Used to fetch public repositories for project matching |
+| Project sources | Config file | GitHub username, portfolio page URL and/or local projects file, used for project matching |
 | Feedback (optional) | Markdown file | Refinement instructions for iterating on a draft |
 
 ## Outputs
@@ -20,7 +20,7 @@ Automatically generate tailored job application cover letters by analyzing job d
 |--------|--------|-------------|
 | Cover letter | Markdown file | The generated cover letter |
 | Reasoning | Markdown file | Explanation of content choices for each paragraph |
-| Analysis artifacts | JSON files | Intermediate analysis (job requirements, resume matches, GitHub matches) |
+| Analysis artifacts | JSON files | Intermediate analysis (job requirements, resume matches, project matches) |
 
 ## Implementation Approach
 
@@ -31,7 +31,7 @@ The application runs entirely within Claude Code using custom slash commands. No
 **Pipeline:**
 1. **job-analyzer** → Extract requirements, culture signals, key themes from job posting
 2. **resume-matcher** → Find relevant experience matching job requirements
-3. **github-scout** → Identify GitHub projects that reinforce qualifications
+3. **project-scout** → Identify projects (GitHub, portfolio page, projects file) that reinforce qualifications
 4. **letter-composer** → Synthesize everything into the final cover letter
 
 ### Key Design Decisions
