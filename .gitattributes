@@ -1,0 +1,13 @@
+# Store text with LF line endings and check it out as LF on every platform,
+# whatever core.autocrlf is set to. Keeps diffs clean and stops the
+# "LF will be replaced by CRLF" warnings on Windows.
+* text=auto eol=lf
+
+# Never touch binary files
+*.pdf binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.woff binary
+*.woff2 binary
