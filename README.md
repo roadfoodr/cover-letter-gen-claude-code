@@ -45,6 +45,7 @@ All intermediate analysis artifacts (JSON files) are saved to the output directo
 - Claude Code
 - [GitHub CLI (`gh`)](https://cli.github.com/), installed and authenticated (`gh auth login`) — only needed if you list GitHub as a project source. If `gh` is missing or unauthenticated, the pipeline warns you and falls back to cached data in `cache/github/repos.json`, or skips that source if there is no cache.
 - `curl` — only needed if you list a portfolio page as a project source (included with Git Bash, macOS and most Linux distributions).
+- [`jq`](https://jqlang.org/) — optional; used to tidy the GitHub repository list. Without it, Claude assembles the list itself.
 
 1. **Configure the tool:**
    - Copy `config.yaml.example` to `config.yaml` (it is gitignored, so your details stay local)
@@ -60,6 +61,35 @@ All intermediate analysis artifacts (JSON files) are saved to the output directo
    - Add job descriptions to `inputs/jobs/{company}/` folder. You can use any filename (e.g., `job_description.md`, `job_description_BigTechCo.md`, `job_description_2024-01-15.md`). The system will prefer `job_description.md` if present, otherwise use any `.md` file found.
 
 That's it! The tool is ready to use.
+
+### Project Sources
+
+The project-scout step looks for projects in the sources you list under `project_sources` in `config.yaml`. Use any combination:
+
+```yaml
+project_sources:
+  - type: github
+    username: "your-github-username"
+  - type: url
+    url: "https://example.com/portfolio/"
+    notes: "Each project is one card; the Details section has the longer write-up."
+  - type: file
+    path: "path/to/projects.yaml"
+    notes: "Only the title, summary and links fields are public."
+```
+
+| Type | Use it for | Fetched with | Cached |
+|---|---|---|---|
+| `github` | Your public repositories | `gh` | `cache/github/repos.json`, 24 hours |
+| `url` | A portfolio or projects page you publish | `curl` | `cache/projects/`, 24 hours |
+| `file` | A local file describing your projects (YAML, JSON or Markdown, any layout) | read directly | not cached |
+
+- **`notes`** (optional, for `url` and `file`) tells the scout how to read that source: which parts are projects, and which fields are fair to quote in a letter. Use it when a file mixes public descriptions with private notes.
+- **Duplicates are merged.** A portfolio entry that links to one of your repositories becomes a single project, and the letter cites the portfolio entry (including its `#anchor`, if the page gives each project an `id`).
+- **Failures don't stop the run.** If a source can't be reached, the pipeline warns you, uses that source's cache if there is one, and continues with the others.
+- **Defaults:** with no `project_sources`, a `github_username` setting (the older format) is used as a single GitHub source; with neither, the step is skipped and the letter draws on your resume alone.
+
+Your `config.yaml` and the cached data under `cache/` are gitignored, so your sources and the fetched pages stay local.
 
 ## Usage
 
