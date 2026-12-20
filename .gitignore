@@ -19,6 +19,9 @@ inputs/jobs/**/*.md
 inputs/sample_letters/*.md
 !inputs/sample_letters/example.md
 
+# Personal PDF stylesheets (the default lives in skills/letter-renderer/assets/)
+inputs/styles/
+
 # Configuration with sensitive data
 config.yaml
 !config.yaml.example

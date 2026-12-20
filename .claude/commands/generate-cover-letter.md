@@ -95,6 +95,12 @@
 2. Count and display the word count of the generated cover letter
 3. Confirm that all outputs were successfully created and validated
 
+### Step 7: Offer a PDF
+
+1. Ask the user whether this letter is final and should be rendered to PDF, or whether they want to refine it first (`/refine-cover-letter {company} {date}`). Wait for the answer; never render a draft without being asked.
+2. If they say yes, read and follow `skills/letter-renderer/SKILL.md` to render `outputs/{company}_{date}/cover_letter_{time}.md`, then report the PDF's path and any warnings (more than one page, missing links, substituted fonts).
+3. If pandoc or a browser is missing, report the script's reason and stop there; the markdown letter is complete on its own.
+
 ## Error Handling
 
 - If any step fails, stop execution and clearly report the error

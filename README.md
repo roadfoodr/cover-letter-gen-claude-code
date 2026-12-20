@@ -6,7 +6,7 @@ Automatically generate tailored job application cover letters by analyzing job d
 
 This tool generates personalized cover letters that match your authentic writing voice. It analyzes job postings to extract requirements and themes, matches them against your resume and projects, and composes a cover letter that mirrors the tone, length, and style patterns from your sample letters.
 
-The entire application runs within Claude Code using custom slash commands. The only external tools are the GitHub CLI (`gh`), used if you list GitHub as a project source, and `curl`, used to fetch a portfolio page. All intermediate analysis is saved for transparency, so you can review exactly how your qualifications were matched and how the letter was composed.
+The entire application runs within Claude Code using custom slash commands. The only external tools are the GitHub CLI (`gh`), used if you list GitHub as a project source, `curl`, used to fetch a portfolio page, and, for the optional PDF step, pandoc and a Chromium-based browser. All intermediate analysis is saved for transparency, so you can review exactly how your qualifications were matched and how the letter was composed.
 
 ## How It Works
 
@@ -46,6 +46,7 @@ All intermediate analysis artifacts (JSON files) are saved to the output directo
 - [GitHub CLI (`gh`)](https://cli.github.com/), installed and authenticated (`gh auth login`) — only needed if you list GitHub as a project source. If `gh` is missing or unauthenticated, the pipeline warns you and falls back to cached data in `cache/github/repos.json`, or skips that source if there is no cache.
 - `curl` — only needed if you list a portfolio page as a project source (included with Git Bash, macOS and most Linux distributions).
 - [`jq`](https://jqlang.org/) — optional; used to tidy the GitHub repository list. Without it, Claude assembles the list itself.
+- [pandoc](https://pandoc.org/installing.html), Google Chrome, Microsoft Edge or Chromium, and [uv](https://docs.astral.sh/uv/) — only needed to render a final letter to PDF. Without them the markdown letter is still produced.
 
 1. **Configure the tool:**
    - Copy `config.yaml.example` to `config.yaml` (it is gitignored, so your details stay local)
@@ -130,4 +131,16 @@ To iterate on a draft without re-analyzing everything:
    ```
 
 The tool will regenerate the cover letter using the existing analysis while incorporating your feedback and maintaining the style from your sample letters. Each refinement creates new timestamped files (e.g., `cover_letter_14-30.md`), preserving all previous versions.
+
+### Render the Final Letter to PDF
+
+When a run or refinement finishes, the tool asks whether the letter is final. Say yes and it renders the letter to a one-page PDF next to the markdown, using the **letter-renderer** skill. You can also run the script yourself on any letter:
+
+```
+uv run skills/letter-renderer/scripts/render_pdf.py outputs/{company}_{date}/cover_letter_{HH-MM}.md
+```
+
+The script converts the markdown with pandoc, prints it with headless Chrome, Edge or Chromium, and reports the page count, page size, links and embedded fonts. Each line break in the markdown is kept, so address blocks and signatures need no trailing spaces; a `# Your Name` heading at the top is styled as a letterhead.
+
+The default stylesheet, `skills/letter-renderer/assets/letter.css`, is a plain US Letter business letter in system fonts. To use your own look, copy it to `inputs/styles/letter.css` (gitignored), edit the copy, and point `pdf.css` in `config.yaml` at it. The `pdf:` section of `config.yaml.example` also covers paper size (`letter` or `a4`), the output file name and the PDF's author.
 

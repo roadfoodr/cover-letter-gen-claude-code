@@ -30,6 +30,25 @@ project_sources:
 # is used as a single GitHub source. Ignored when project_sources is set.
 # github_username: ""
 
+# PDF rendering (optional)
+# Once you call a letter final, the pipeline offers to render it to PDF with
+# skills/letter-renderer/scripts/render_pdf.py. Needs pandoc and Chrome, Edge or
+# Chromium. Every key below is optional.
+# pdf:
+#   # Your own stylesheet, relative to this folder. Copy
+#   # skills/letter-renderer/assets/letter.css to inputs/styles/letter.css
+#   # (gitignored) and edit the copy. Default: the plain stylesheet in the skill.
+#   css: "inputs/styles/letter.css"
+#   # "letter" or "a4". Default: whatever the stylesheet's @page rule says (letter).
+#   paper: "letter"
+#   # Output file name. Fields: {stem} {company} {date} {mmddyy} {time}.
+#   # Default: "{stem}.pdf", e.g. cover_letter_14-30.pdf next to the markdown.
+#   filename: "Your_Name_cover_letter_{mmddyy}.pdf"
+#   # Written to the PDF's author metadata.
+#   author: "Your Name"
+#   # Only if the browser isn't found automatically.
+#   browser: "C:/Program Files/Google/Chrome/Application/chrome.exe"
+
 # Optional preferences
 preferences:
   # Tone preferences for cover letters

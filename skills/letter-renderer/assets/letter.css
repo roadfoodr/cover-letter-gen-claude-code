@@ -1,0 +1,75 @@
+/* Default print stylesheet for cover letters rendered by
+   skills/letter-renderer/scripts/render_pdf.py.
+
+   A plain, one-page business letter using system fonts, so it renders the
+   same on Windows, macOS and Linux without installing anything. To use your
+   own look, copy this file somewhere outside the repo's tracked files (for
+   example inputs/styles/letter.css, which is gitignored), edit it, and point
+   `pdf.css` in config.yaml at it.
+
+   Paper size is set here (@page size); the script's --paper option overrides it. */
+
+@page {
+  size: letter;
+  margin: 0.9in 1in;
+}
+
+html {
+  font-family: "Segoe UI", "Helvetica Neue", Helvetica, Arial, "Liberation Sans", sans-serif;
+  font-size: 11pt;
+  line-height: 1.45;
+  color: #222;
+  font-variant-ligatures: none;   /* keeps "fi"/"fl" as plain letters when the PDF is parsed */
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  max-width: none;
+}
+
+/* pandoc's standalone title block (only present when the letter has a title in metadata) */
+header#title-block-header { display: none; }
+
+/* A top-level heading is treated as a letterhead: your name. */
+h1 {
+  font-size: 18pt;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: #111;
+  margin: 0 0 2pt;
+}
+h1 + p { margin-top: 0; color: #555; }
+
+h2, h3 {
+  font-size: 11pt;
+  font-weight: 600;
+  margin: 12pt 0 4pt;
+}
+
+p { margin: 0 0 10pt; }
+
+ul, ol { margin: 0 0 10pt; padding-left: 1.4em; }
+li { margin-bottom: 3pt; }
+
+a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: #999;
+  text-decoration-thickness: 0.6pt;
+  text-underline-offset: 1.8pt;
+}
+
+/* A markdown --- rule separates the letterhead from the letter. */
+hr {
+  border: 0;
+  border-top: 0.8pt solid #bbb;
+  margin: 10pt 0 16pt;
+}
+/* A rule at the very end of the file (some templates close with ---) isn't printed. */
+hr:last-child { display: none; }
+
+/* Keep the sign-off with the name below it. */
+p:last-of-type { break-inside: avoid; }

@@ -74,6 +74,12 @@ This command allows iterative refinement of a cover letter without re-analyzing 
    - Edit `outputs/{company}_{date}/feedback.md` and run this command again for further iterations
    - Run `/generate-cover-letter {company}` to start fresh with new analysis
 
+### Step 4: Offer a PDF
+
+1. Ask the user whether this version is final and should be rendered to PDF, or whether they want another round of feedback. Wait for the answer; never render a draft without being asked.
+2. If they say yes, read and follow `skills/letter-renderer/SKILL.md` to render the refined letter (`outputs/{company}_{date}/cover_letter_{time}.md`), then report the PDF's path and any warnings (more than one page, missing links, substituted fonts).
+3. If pandoc or a browser is missing, report the script's reason and stop there; the markdown letter is complete on its own.
+
 ## Error Handling
 
 - If the output directory doesn't exist, provide clear guidance on what company/date combination was expected
@@ -89,6 +95,7 @@ This command allows iterative refinement of a cover letter without re-analyzing 
 - The refinement loop allows quick iteration without re-analyzing inputs
 - Feedback takes priority over style matching - users can override style preferences through feedback if needed
 - Each refinement creates new timestamped files, preserving all previous versions
+- Once the user calls a version final, it can be rendered to PDF (Step 4); this needs pandoc and Chrome, Edge or Chromium
 
 ## Usage Example
 
