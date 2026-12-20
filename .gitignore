@@ -13,6 +13,7 @@ cache/projects/*
 # Keep the template/example files, but ignore actual user data
 inputs/resumes/*.md
 inputs/resumes/*.txt
+inputs/resumes/archive/
 !inputs/resumes/resume.md.example
 inputs/jobs/**/*.md
 !inputs/jobs/**/*.example

@@ -8,7 +8,7 @@ This skill matches resume content against job requirements to identify relevant 
 
 **Primary Input:** `inputs/resumes/` directory
 
-Read all `.md` files from the `inputs/resumes/` directory (excluding `resume.md.example` if present). These files contain the applicant's professional background across multiple resume versions. All versions should be treated as representing the same candidate.
+Read all `.md` files directly in the `inputs/resumes/` directory (excluding `resume.md.example` if present). Do not read subfolders: `inputs/resumes/archive/` holds retired versions that should not be used. These files contain the applicant's professional background across multiple resume versions. All versions should be treated as representing the same candidate.
 
 Each resume file typically includes:
 - Contact Information
